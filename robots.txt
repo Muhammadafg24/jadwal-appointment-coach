@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muhammadafg24.github.io/jadwal-appointment-coach/sitemap.xml
