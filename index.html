@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadwal Appointment Coach — Susun Sesi Mingguan Tanpa Bentrok</title>
+<meta name="description" content="Web app sederhana buat menyusun jadwal appointment mingguan seorang coach profesional: tampilan per minggu, deteksi bentrok otomatis, ringkasan jam sesi, dan ekspor CSV/.ics untuk Google Calendar. Proyek konsep berdasarkan brief Portolabs.">
+<meta property="og:title" content="Jadwal Appointment Coach">
+<meta property="og:description" content="Susun jadwal sesi mingguan coach tanpa bentrok, lalu ekspor ke Google Calendar. Proyek konsep portofolio.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Jadwal Appointment Coach","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Penyusun jadwal appointment mingguan untuk coach profesional dengan deteksi bentrok dan ekspor ke Google Calendar. Proyek konsep berdasarkan brief Portolabs."}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div>
+      <h1>Jadwal Appointment Coach</h1>
+      <p class="tagline">Susun sesi mingguan rapi, tanpa bentrok, siap diimpor ke Google Calendar.</p>
+    </div>
+    <span class="badge">Proyek konsep</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-label="Ringkasan minggu ini">
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="panel controls" aria-label="Navigasi dan filter">
+    <div class="week-nav">
+      <button type="button" id="prevWeek" class="btn btn-ghost">&larr; Minggu lalu</button>
+      <strong id="weekLabel"></strong>
+      <button type="button" id="thisWeek" class="btn btn-ghost">Minggu ini</button>
+      <button type="button" id="nextWeek" class="btn btn-ghost">Minggu depan &rarr;</button>
+    </div>
+    <div class="filters">
+      <input type="search" id="search" placeholder="Cari nama klien…" aria-label="Cari nama klien">
+      <select id="filterStatus" aria-label="Filter status">
+        <option value="">Semua status</option>
+        <option value="terjadwal">Terjadwal</option>
+        <option value="selesai">Selesai</option>
+        <option value="batal">Batal</option>
+      </select>
+      <select id="filterMode" aria-label="Filter mode">
+        <option value="">Online + offline</option>
+        <option value="online">Online saja</option>
+        <option value="offline">Offline saja</option>
+      </select>
+    </div>
+    <div class="actions">
+      <button type="button" id="addBtn" class="btn btn-primary">+ Tambah appointment</button>
+      <button type="button" id="exportCsv" class="btn">Ekspor CSV</button>
+      <button type="button" id="exportIcs" class="btn">Ekspor .ics (Google Calendar)</button>
+      <button type="button" id="resetBtn" class="btn btn-ghost">Reset data contoh</button>
+    </div>
+    <p class="hint">Data tersimpan di browser ini saja (localStorage). Nama klien di data awal adalah data contoh, bukan klien sungguhan.</p>
+  </section>
+
+  <section id="weekGrid" class="week-grid" aria-label="Jadwal per hari"></section>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Tambah appointment</h2>
+    <form id="apptForm">
+      <label>Nama klien
+        <input name="client" required maxlength="60" placeholder="mis. Sari (contoh)">
+      </label>
+      <div class="form-row">
+        <label>Tanggal
+          <input name="date" type="date" required>
+        </label>
+        <label>Jam mulai
+          <input name="start" type="time" required>
+        </label>
+        <label>Durasi (menit)
+          <select name="duration">
+            <option>30</option><option>45</option><option selected>60</option>
+            <option>90</option><option>120</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Jenis sesi
+          <select name="type">
+            <option>Karier</option><option>Bisnis</option><option>Life coaching</option>
+            <option>Follow-up</option><option>Konsultasi awal</option>
+          </select>
+        </label>
+        <label>Mode
+          <select name="mode">
+            <option value="online">Online</option>
+            <option value="offline">Offline</option>
+          </select>
+        </label>
+        <label>Status
+          <select name="status">
+            <option value="terjadwal">Terjadwal</option>
+            <option value="selesai">Selesai</option>
+            <option value="batal">Batal</option>
+          </select>
+        </label>
+      </div>
+      <label>Catatan (opsional)
+        <textarea name="notes" rows="2" maxlength="200" placeholder="mis. bahas target kuartal ini"></textarea>
+      </label>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" id="cancelBtn" class="btn btn-ghost">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="wrap footer">
+  <p>Proyek konsep untuk portofolio, dibuat berdasarkan brief Portolabs
+  “<a href="https://portolabs.id/app/brief/appointment-schedule-untuk-seorang-coach-profesional" rel="noopener">Appointment Schedule Untuk Seorang Coach Profesional</a>”.
+  Ini bukan pekerjaan klien berbayar, dan semua nama klien di dalamnya adalah data contoh.</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
